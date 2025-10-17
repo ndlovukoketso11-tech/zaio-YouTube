@@ -8,6 +8,8 @@
 
     </head>
     <body>
+		<!-- Feature 1: Dark Mode Toggle uses this hidden checkbox (CSS-only) -->
+		<input type="checkbox" id="theme-toggle" class="visually-hidden" aria-label="Toggle dark mode">
         <header>
             <section id="menu">
                 <img src="image/menu.svg" alt="menu logo">
@@ -23,10 +25,17 @@
 
             </section>
 
-            <section id="actions">
+			<section id="actions">
                 <button>Create</button>
                 <img src="image/notification.svg" alt="notification icon">
-                 <img src="image/icons8-profile-48.png" alt="profile icon">
+				 <img src="image/icons8-profile-48.png" alt="profile icon">
+				<!-- Dark Mode toggle control (label toggles the hidden checkbox above) -->
+				<label class="toggle" for="theme-toggle">
+					<span class="toggle-track" aria-hidden="true">
+						<span class="toggle-thumb"></span>
+					</span>
+					<span class="toggle-text">Dark</span>
+				</label>
             </section>
         </header>
 
@@ -217,23 +226,26 @@
 
                 </section>
                 <div class="video-grid">
-                <section class ="video">
+				<section class ="video">
                     <video src="https://v.ftcdn.net/17/09/49/97/700_F_1709499737_QxyDyI0XyZpMV9nRQ0SqBjtjWxj4zpOW_ST.mp4" controls></video>
-                    <div class="info">
+					<div class="info">
                         <image src="image/icons8-profile.gif" alt="channel icon">
-                        <h4>Mix-Ifindo</h4>
-                        <p><strong>Sponsored</strong> Mduduzi Ncube, Lwah Ndlunkulu, Xowla and more Updated today</p>
-                        <p>1.2M views . 1 day ago</p>
+                        <h4>Animated</h4>
+                        <p><strong>Sponsored</strong> Nicolas Nicy</p>
+                        <p>3M views . 30 days ago</p>
+						<!-- Feature 2 trigger: Open Subscribe modal (CSS :target) -->
+						<a href="#subscribe-modal" class="btn-subscribe">Subscribe</a>
                     </div>
                 </section>
                         <section class ="video">
                     <video src="https://v.ftcdn.net/00/47/68/04/700_F_47680485_L1EvbBWMrZORwgGFe1DPvDqrVl23S6Id_ST.mp4" controls></video>
                     <div class="info">
                         <image src="image/icons8-profile.gif" alt="channel icon">
-                        <h4>Mix-Ifindo</h4>
-                        <p><strong>Sponsored</strong> Mduduzi Ncube, Lwah Ndlunkulu, Xowla and more Updated today</p>
-                        <p>1.2M views . 1 day ago</p>
-                        </div>
+                        <h4>Media</h4>
+                        <p><strong>Sponsored</strong> Nandipha Phill</p>
+                        <p>1.5M views . 1 year ago</p>
+						<a href="#subscribe-modal" class="btn-subscribe">Subscribe</a>
+						</div>
                         </section>
 
                         </section>
@@ -241,10 +253,11 @@
                     <video src="https://v.ftcdn.net/03/62/51/23/700_F_362512308_eVaIptBeIQ4W8tvT6VV6hxtwwfxiZx33_ST.mp4" controls></video>
                     <div class="info">
                         <image src="image/icons8-profile.gif" alt="channel icon">
-                        <h4>Mix-Ifindo</h4>
-                        <p><strong>Sponsored</strong> Mduduzi Ncube, Lwah Ndlunkulu, Xowla and more Updated today</p>
-                        <p>1.2M views . 1 day ago</p>
-                        </div>
+                        <h4>Beauty</h4>
+                        <p><strong>Sponsored</strong> by Joani Pal</p>
+                        <p>600 views . 3 hours ago</p>
+						<a href="#subscribe-modal" class="btn-subscribe">Subscribe</a>
+						</div>
                         </section>
 
                         <!--from here-->
@@ -253,10 +266,11 @@
                     <video src="https://v.ftcdn.net/14/40/01/97/700_F_1440019733_xdmcLnXKPaLaRAVYqNylTZr2I0h9Jkw8_ST.mp4" controls></video>
                     <div class="info">
                         <image src="image/icons8-profile.gif" alt="channel icon">
-                        <h4>Mix-Ifindo</h4>
-                        <p><strong>Sponsored</strong> Mduduzi Ncube, Lwah Ndlunkulu, Xowla and more Updated today</p>
-                        <p>1.2M views . 1 day ago</p>
-                        </div>
+                        <h4>Yoga</h4>
+                        <p><strong>Sponsored</strong> by Nash </p>
+                        <p>12k views . 1 day ago</p>
+						<a href="#subscribe-modal" class="btn-subscribe">Subscribe</a>
+						</div>
                         </section>
 
                         </section>
@@ -264,10 +278,11 @@
                     <video src="https://v.ftcdn.net/02/02/37/51/700_F_202375110_OFgTkTYAWnbjoMpFTju1MMmmY3u0syc7_ST.mp4" controls></video>
                     <div class="info">
                         <image src="image/icons8-profile.gif" alt="channel icon">
-                        <h4>Mix-Ifindo</h4>
-                        <p><strong>Sponsored</strong> Mduduzi Ncube, Lwah Ndlunkulu, Xowla and more Updated today</p>
-                        <p>1.2M views . 1 day ago</p>
-                        </div>
+                        <h4>Daughter of Magic</h4>
+                        <p> AMERICAN MOVIE</p>
+                        <p>103M views . 3 years ago</p>
+						<a href="#subscribe-modal" class="btn-subscribe">Subscribe</a>
+						</div>
                         </section>
 
                         </section>
@@ -275,10 +290,11 @@
                     <video src="https://v.ftcdn.net/13/62/41/88/700_F_1362418846_Kn8YAZ41veHc1UN3vJqn21y2TriO9Nvv_ST.mp4" controls></video>
                     <div class="info">
                         <image src="image/icons8-profile-48.png" alt="channel icon">
-                        <h4>Mix-Ifindo</h4>
-                        <p><strong>Sponsored</strong> Mduduzi Ncube, Lwah Ndlunkulu, Xowla and more Updated today</p>
-                        <p>1.2M views . 1 day ago</p>
-                        </div>
+                        <h4>The Work of Art</h4>
+                        <p><strong>Sponsored</strong> Calvin Ncebo</p>
+                        <p>379k views . 5 days ago</p>
+						<a href="#subscribe-modal" class="btn-subscribe">Subscribe</a>
+						</div>
                         </section>
 
                         </section>
@@ -286,10 +302,11 @@
                     <video src="https://v.ftcdn.net/05/73/56/06/700_F_573560691_VdnXsTQgbxVNstytCDvKJlaKzv5olCNr_ST.mp4" controls></video>
                     <div class="info">
                         <image src="image/icons8-profile.gif" alt="channel icon">
-                        <h4>Mix-Ifindo</h4>
-                        <p><strong>Sponsored</strong> Mduduzi Ncube, Lwah Ndlunkulu, Xowla and more Updated today</p>
-                        <p>1.2M views . 1 day ago</p>
-                        </div>
+                        <h4>MIX-WINTERS</h4>
+                        <p><strong>Sponsored</strong> by Nash Studios</p>
+                        <p>308 views . 3 day ago</p>
+						<a href="#subscribe-modal" class="btn-subscribe">Subscribe</a>
+						</div>
                         </section>
 
                         </section>
@@ -297,10 +314,11 @@
                     <video src="https://v.ftcdn.net/15/85/52/32/700_F_1585523289_ha0GwgGBYqSkIQXMCV6DPorO2fzuZGz3_ST.mp4" controls></video>
                     <div class="info">
                         <image src="image/icons8-profile.gif" alt="channel icon">
-                        <h4>Mix-Ifindo</h4>
-                        <p><strong>Sponsored</strong> Mduduzi Ncube, Lwah Ndlunkulu, Xowla and more Updated today</p>
-                        <p>1.2M views . 1 day ago</p>
-                        </div>
+                        <h4>Doctor's Diary</h4>
+                        <p><strong>Sponsored</strong> MALVIS</p>
+                        <p>1.4M views . 30 day ago</p>
+						<a href="#subscribe-modal" class="btn-subscribe">Subscribe</a>
+						</div>
                         </section>
 
                         </section>
@@ -308,10 +326,11 @@
                     <video src="https://v.ftcdn.net/11/21/46/21/700_F_1121462188_3P2cGXzNE4ZLKOvrYaB2MZAGHXXhycP2_ST.mp4" controls></video>
                     <div class="info">
                         <image src="image/icons8-profile.gif" alt="channel icon">
-                        <h4>Mix-Ifindo</h4>
-                        <p><strong>Sponsored</strong> Mduduzi Ncube, Lwah Ndlunkulu, Xowla and more Updated today</p>
-                        <p>1.2M views . 1 day ago</p>
-                        </div>
+                        <h4>Cats World</h4>
+                        <p>BRAZILIAN SHOWS</p>
+                        <p>40M views . 10 day ago</p>
+						<a href="#subscribe-modal" class="btn-subscribe">Subscribe</a>
+						</div>
                         </section>
 
                         </section>
@@ -319,10 +338,11 @@
                     <video src="https://v.ftcdn.net/14/49/61/52/700_F_1449615247_dCAwAdFsfAE0V4oSryW5HgwWewYtSsmG_ST.mp4" controls></video>
                     <div class="info">
                         <image src="image/icons8-profile.gif" alt="channel icon">
-                        <h4>Mix-Ifindo</h4>
-                        <p><strong>Sponsored</strong> Mduduzi Ncube, Lwah Ndlunkulu, Xowla and more Updated today</p>
-                        <p>1.2M views . 1 day ago</p>
-                        </div>
+                        <h4>Ocean Buddies</h4>
+                        <p><strong>Sponsored</strong> by Oceanic Productions</p>
+                        <p>1.7M views . 1 day ago</p>
+						<a href="#subscribe-modal" class="btn-subscribe">Subscribe</a>
+						</div>
                         </section>
 
                         </section>
@@ -330,10 +350,11 @@
                     <video src="https://v.ftcdn.net/05/23/37/10/700_F_523371045_OSeoybnVL7sUid7jPavNBcapUUqo1Az9_ST.mp4" controls></video>
                     <div class="info">
                         <image src="image/icons8-profile.gif" alt="channel icon">
-                        <h4>Mix-Ifindo</h4>
-                        <p><strong>Sponsored</strong> Mduduzi Ncube, Lwah Ndlunkulu, Xowla and more Updated today</p>
-                        <p>1.2M views . 1 day ago</p>
-                        </div>
+                        <h4>Ballet Dance</h4>
+                        <p><strong>Sponsored</strong> by Dance Academy, Koray</p>
+                        <p>709k views . 3 years ago</p>
+						<a href="#subscribe-modal" class="btn-subscribe">Subscribe</a>
+						</div>
                         </section>
 
                         </section>
@@ -341,10 +362,11 @@
                     <video src="https://v.ftcdn.net/15/27/72/33/700_F_1527723370_XwtZ5abZMLqBUpBW76dVfSuFHuPS3aZz_ST.mp4" controls></video>
                     <div class="info">
                         <image src="image/icons8-profile.gif" alt="channel icon">
-                        <h4>Mix-Ifindo</h4>
-                        <p><strong>Sponsored</strong> Mduduzi Ncube, Lwah Ndlunkulu, Xowla and more Updated today</p>
-                        <p>1.2M views . 1 day ago</p>
-                        </div>
+                        <h4>Yoga with Missy</h4>
+                        <p><strong>Sponsored</strong> Missy Nihuk</p>
+                        <p>2.3M views . 1 day ago</p>
+						<a href="#subscribe-modal" class="btn-subscribe">Subscribe</a>
+						</div>
                         </section>
 
                         </section>
@@ -352,10 +374,11 @@
                     <video src="https://v.ftcdn.net/04/94/59/04/700_F_494590449_xDDOOert2XWpNCfHzYa2CEFnkeEhfmXm_ST.mp4" controls></video>
                     <div class="info">
                         <image src="image/icons8-profile.gif" alt="channel icon">
-                        <h4>Mix-Ifindo</h4>
-                        <p><strong>Sponsored</strong> Mduduzi Ncube, Lwah Ndlunkulu, Xowla and more Updated today</p>
-                        <p>1.2M views . 1 day ago</p>
-                        </div>
+                        <h4>Siblings</h4>
+                        <p>AMERICAN SHOWS</p>
+                        <p>2M views . 14 day ago</p>
+						<a href="#subscribe-modal" class="btn-subscribe">Subscribe</a>
+						</div>
                         </section>
 
                         </section>
@@ -363,9 +386,10 @@
                     <video src="https://v.ftcdn.net/08/85/19/07/700_F_885190741_iQd81UMfxvqWexcy4IpPRRG9SAAlPowq_ST.mp4" controls></video>
                     <div class="info">
                         <image src="image/icons8-profile.gif" alt="channel icon">
-                        <h4>Mix-Ifindo</h4>
-                        <p><strong>Sponsored</strong> Mduduzi Ncube, Lwah Ndlunkulu, Xowla and more Updated today</p>
-                        <p>1.2M views . 1 day ago</p>
+                        <h4>The Jungle</h4>
+                        <p><strong>Sponsored</strong> by Nature Productions</p>
+                        <p>1.2M views . 9 day ago</p>
+                        <a href="#subscribe-modal" class="btn-subscribe">Subscribe</a>
                         </div>
                         </section>
 
@@ -373,9 +397,10 @@
                     <video src="https://v.ftcdn.net/01/71/96/44/700_F_171964408_pLtmxUH6HE6tnxJd0Q4Bm3Sv83Kg0NSg_ST.mp4" controls></video>
                     <div class="info">
                         <image src="image/icons8-profile.gif" alt="channel icon">
-                        <h4>Mix-Ifindo</h4>
-                        <p><strong>Sponsored</strong> Mduduzi Ncube, Lwah Ndlunkulu, Xowla and more Updated today</p>
-                        <p>1.2M views . 1 day ago</p>
+                        <h4>House Plans</h4>
+                        <p><strong>Sponsored</strong> by Home Design Co.</p>
+                        <p>1M views . 1 day ago</p>
+                        <a href="#subscribe-modal" class="btn-subscribe">Subscribe</a>
                         </div>
                         </section>
                     </div>
@@ -402,6 +427,17 @@
       <label for="star5">★</label>
     </div>
   </div>
-    </body>
+ 	<!-- Feature 2: Subscribe Modal (CSS-only using :target) -->
+	<div id="subscribe-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="subscribe-title">
+		<div class="modal-content">
+			<h3 id="subscribe-title">Subscribe to Mix-Ifindo</h3>
+			<p>Get the latest uploads, live streams, and community posts.</p>
+			<!-- Close by navigating to an empty/hash target -->
+			<a href="#" class="btn btn-secondary modal-close">Close</a>
+			<a href="#" class="btn btn-primary">Confirm Subscribe</a>
+		</div>
+	</div>
+
+	</body>
 </html>
         

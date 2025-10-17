@@ -8,7 +8,41 @@
 
 body {
   font-family: Arial, sans-serif;
-  background-color: #f9f9f9;
+  background-color: var(--bg);
+  color: var(--text);            /* ensure all text adapts to theme */
+}
+
+/* Feature 1: Design tokens for light/dark themes */
+:root {
+  --bg: #f9f9f9;
+  --surface: #ffffff;
+  --text: #030303;
+  --muted: #606060;
+  --chip: #f2f2f2;
+  --shadow: rgba(0,0,0,0.3);
+}
+
+/* Dark mode: toggle variables when #theme-toggle is checked */
+#theme-toggle:checked ~ * {
+  --bg: #0f0f0f;
+  --surface: #181818;
+  --text: #ffffff;
+  --muted: #aaaaaa;
+  --chip: #222222;
+  --shadow: rgba(0,0,0,0.6);
+}
+
+/* Hidden but accessible checkbox */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  overflow: hidden;
 }
 
 /* Header */
@@ -22,10 +56,10 @@ header {
   justify-content: space-between;
   align-items: center;
   padding: 10px 20px;
-  background-color: white;
-  color: black;
+  background-color: var(--surface);
+  color: var(--text);
   height: 60px;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+  box-shadow: 0 2px 5px var(--shadow);
 }
 
 #menu {
@@ -58,10 +92,20 @@ header {
   padding: 8px 10px;
   border: 1px solid #444;
   border-radius: 20px;
-  color: black;
+  color: var(--text);
   border: 1px solid #333;
-  background-color: white;
+  background-color: var(--surface);
   font-size: 16px;
+}
+
+/* Force white search bar in dark mode */
+#theme-toggle:checked ~ header #search input {
+  background-color: #ffffff;
+  color: #000000;
+  border-color: #ffffff;
+}
+#theme-toggle:checked ~ header #search input::placeholder {
+  color: #666666;
 }
 
 #search img {
@@ -77,7 +121,7 @@ header {
 
 #actions button {
   background-color: #383838;
-  color: white;
+  color: #fff;
   border: none;
   padding: 8px 15px;
   border-radius: 20px;
@@ -96,10 +140,11 @@ aside {
   left: 0;
   width: 240px;
   height: calc(100vh - 56px);
-  background-color: #fff;
+  background-color: var(--surface);
   border-right: 1px solid #ddd;
   overflow-y: auto;
   padding-top: 10px;
+  color: var(--text);            /* sidebar text visible in dark mode */
 }
 
 /* Sidebar buttons */
@@ -111,7 +156,7 @@ aside {
 
 .selectable {
   cursor: pointer;
-  color: #030303;
+  color: var(--text);
   padding: 6px 10px;
   border-radius: 6px;
 }
@@ -127,7 +172,7 @@ aside {
   gap: 16px;
   padding: 10px 16px;
   cursor: pointer;
-  
+  color: var(--text);
 }
 
 .aside-button:hover {
@@ -140,7 +185,8 @@ main {
   margin-top: 80px; /* below header */
   margin-left: 240px; /* beside sidebar */
   padding: 16px;
-  
+  color: var(--text);
+  background-color: var(--bg);
 }
 
 /* Trending buttons */
@@ -158,7 +204,8 @@ main {
   border: none;
   padding: 8px 16px;
   border-radius: 20px;
-  background-color: #f2f2f2;
+  background-color: var(--chip);
+  color: var(--text);
   font-size: 14px;
   cursor: pointer;
 }
@@ -185,14 +232,14 @@ main {
 .info {
   margin-top: 8px;
   font-size: 14px;
-  color: #606060;
+  color: var(--muted);           /* paragraph color scales in dark mode */
 }
 
 .info h4 {
   margin: 5px 0;
   font-size: 16px;
   font-weight: 500;
-  color: #030303;
+  color: var(--text);
 }
 
 .info image{
@@ -217,29 +264,40 @@ hr {
   border: none;
   height: 2px;
   background: linear-gradient(to right, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0));
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 2px 6px var(--shadow);
   margin: 20px 0;
   border-radius: 2px;
 }
 footer{
-  color: #606060;
+  color: var(--muted);
 }
 .aside-button image{
   width: 30px;
   height: auto;
 }
-.video .info {
-  display: flex;                /* Places image and text side-by-side */
-  align-items: flex-start;      /* Aligns items at the top */
-  gap: 10px;                    /* Space between image and text */
+.video .info,
+.video .channel-info {
+  display: grid;                              /* Grid lets title be beside avatar */
+  grid-template-columns: 40px 1fr;            /* Avatar column + content column */
+  grid-template-areas:
+    "avatar title"
+    "avatar meta1"
+    "avatar meta2"
+    "avatar actions";                        /* Button on its own row */
+  column-gap: 10px;
+  row-gap: 4px;
+  align-items: start;
   padding: 10px 15px;
 }
 
-.video .info img {
+.video .info img,
+.video .info image,
+.video .channel-info img,
+.video .channel-info image {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  flex-shrink: 0;               /* Keeps image from shrinking */
+  grid-area: avatar;            /* Place avatar in left column */
 }
 
 .video .text {
@@ -247,10 +305,25 @@ footer{
   flex-direction: column;       /* Stack title and paragraphs vertically */
 }
 
+.video .info h4,
+.video .channel-info h4,
 .video .text h4 {
   margin: 0;
   font-size: 16px;
-  color: #fff;
+  color: var(--text);
+  grid-area: title;             /* Title sits to the right of avatar */
+}
+
+.video .info p:first-of-type,
+.video .channel-info p:first-of-type { grid-area: meta1; }
+.video .info p:last-of-type,
+.video .channel-info p:last-of-type { grid-area: meta2; }
+
+/* Ensure subscribe button sits below paragraphs and is not clipped */
+.video .info .btn-subscribe,
+.video .channel-info .btn-subscribe {
+  grid-area: none;
+  align-self: start;
 }
 
 
@@ -271,18 +344,24 @@ label {
     
   body {
     font-family: Arial, sans-serif;
-    background-color: #f5f5f5;
-    text-align: center;
-    padding: 50px;
+    background-color: var(--bg);
   }
 
   .rating-container {
-    background: #fff;
+    background: var(--surface);
     padding: 30px;
     border-radius: 12px;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-    display: inline-block;
+    box-shadow: 0 4px 8px var(--shadow);
+  display: block;              /* allows horizontal centering with auto margins */
+  width: fit-content;          /* shrink to content for neat card look */
+  max-width: 92vw;             /* keep responsive on small screens */
+  margin: 30px auto;           /* center horizontally */
+  text-align: center;          /* center inner text */
   }
+
+/* Ensure sidebar and content surfaces reflect theme */
+aside { background-color: var(--surface); }
+footer { color: var(--muted); }
 
   h2 {
     margin-bottom: 15px;
@@ -311,3 +390,81 @@ label {
   .rating input:checked ~ label {
     color: gold;
   }
+
+/* Toggle control visuals inside header actions */
+#actions .toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+#actions .toggle-text { color: var(--text); font-size: 12px; }
+#actions .toggle-track {
+  width: 44px;
+  height: 24px;
+  background: var(--chip);
+  border-radius: 999px;
+  position: relative;
+  box-shadow: inset 0 0 0 1px #3333;
+}
+#actions .toggle-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  background: #fff;
+  border-radius: 50%;
+  transition: transform 0.25s ease;
+}
+#theme-toggle:checked ~ header #actions .toggle .toggle-thumb {
+  transform: translateX(20px);
+}
+
+/* Subscribe modal and buttons */
+.btn-subscribe {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: #cc0000;
+  color: #fff;
+  text-decoration: none;
+  font-size: 13px;
+}
+.modal {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(0,0,0,0.0);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, background 0.25s ease;
+  z-index: 1100;
+}
+.modal:target { background: rgba(0,0,0,0.5); opacity: 1; pointer-events: auto; }
+.modal-content {
+  width: min(520px, 92vw);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 10px 30px var(--shadow);
+  transform: translateY(10px);
+  transition: transform 0.25s ease;
+}
+.modal:target .modal-content { transform: translateY(0); }
+.btn { display: inline-block; padding: 10px 14px; border-radius: 8px; text-decoration: none; font-weight: 600; margin-right: 8px; }
+.btn-primary { background: #cc0000; color: #fff; }
+.btn-secondary { background: var(--chip); color: var(--text); }
+.modal-close { float: right; }
+
+/* Responsive adjustments */
+@media (max-width: 1200px) { .video-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 760px) {
+  aside { width: 72px; }
+  main { margin-left: 72px; }
+  .aside-button span:last-child { display: none; }
+  .video-grid { grid-template-columns: 1fr; }
+  #search input { width: 70%; }
+}
