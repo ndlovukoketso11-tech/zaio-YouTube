@@ -1,0 +1,313 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scrollbar-width: none; /* hides scrollbar (Firefox) */
+
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f9f9f9;
+}
+
+/* Header */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  background-color: white;
+  color: black;
+  height: 60px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+
+#menu {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#menu img {
+  height: 25px;
+  cursor: pointer;
+}
+
+#menu sup {
+  font-size: 10px;
+  color: #aaa;
+  margin-left: 2px;
+}
+
+#search {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  justify-content: center;
+  gap: 10px;
+}
+
+#search input {
+  width: 50%;
+  padding: 8px 10px;
+  border: 1px solid #444;
+  border-radius: 20px;
+  color: black;
+  border: 1px solid #333;
+  background-color: white;
+  font-size: 16px;
+}
+
+#search img {
+  height: 25px;
+  cursor: pointer;
+}
+
+#actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+#actions button {
+  background-color: #383838;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+#actions img {
+  height: 28px;
+  cursor: pointer;
+}
+
+/* Sidebar */
+aside {
+  position: fixed;
+  top: 56px; /* below the header */
+  left: 0;
+  width: 240px;
+  height: calc(100vh - 56px);
+  background-color: #fff;
+  border-right: 1px solid #ddd;
+  overflow-y: auto;
+  padding-top: 10px;
+}
+
+/* Sidebar buttons */
+.sub-menu {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 0;
+}
+
+.selectable {
+  cursor: pointer;
+  color: #030303;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+
+.selectable:hover {
+  background-color: #f2f2f2;
+}
+
+
+.aside-button {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 16px;
+  cursor: pointer;
+  
+}
+
+.aside-button:hover {
+  background-color: #f2f2f2;
+  border-radius: 10px;
+}
+
+/* Main content */
+main {
+  margin-top: 80px; /* below header */
+  margin-left: 240px; /* beside sidebar */
+  padding: 16px;
+  
+}
+
+/* Trending buttons */
+.trending {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto; /* allows horizontal scroll */
+  white-space: nowrap;;
+  scrollbar-width: none; /* hides scrollbar (Firefox) */
+}
+
+
+
+.trending button {
+  border: none;
+  padding: 8px 16px;
+  border-radius: 20px;
+  background-color: #f2f2f2;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.trending button:first-child {
+  background-color: black;
+  color: white;
+}
+
+
+/* Video cards */
+.video {
+  display: flex;
+  flex-direction: column;
+  width: 360px;
+  margin-bottom: 20px;
+}
+
+.video video {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.info {
+  margin-top: 8px;
+  font-size: 14px;
+  color: #606060;
+}
+
+.info h4 {
+  margin: 5px 0;
+  font-size: 16px;
+  font-weight: 500;
+  color: #030303;
+}
+
+.info image{
+  
+}
+
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* exactly 3 per row */
+  gap: 20px; /* space between videos */
+  padding: 20px;
+}
+aside {
+  border-right: none; /* removes the right border if sidebar has one */
+}
+
+main {
+  border-left: none; /* removes the left border if main has one */
+}
+
+hr {
+  border: none;
+  height: 2px;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0));
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  margin: 20px 0;
+  border-radius: 2px;
+}
+footer{
+  color: #606060;
+}
+.aside-button image{
+  width: 30px;
+  height: auto;
+}
+.video .info {
+  display: flex;                /* Places image and text side-by-side */
+  align-items: flex-start;      /* Aligns items at the top */
+  gap: 10px;                    /* Space between image and text */
+  padding: 10px 15px;
+}
+
+.video .info img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  flex-shrink: 0;               /* Keeps image from shrinking */
+}
+
+.video .text {
+  display: flex;
+  flex-direction: column;       /* Stack title and paragraphs vertically */
+}
+
+.video .text h4 {
+  margin: 0;
+  font-size: 16px;
+  color: #fff;
+}
+
+
+label {
+      cursor: pointer;
+      padding: 8px 16px;
+      margin-right: 10px;
+      border-radius: 5px;
+      background-color: #ccc;
+      color: #000;
+      transition: background-color 0.3s;
+    }
+
+    label:hover {
+      background-color: #999;
+    }
+
+    
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+    text-align: center;
+    padding: 50px;
+  }
+
+  .rating-container {
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    display: inline-block;
+  }
+
+  h2 {
+    margin-bottom: 15px;
+  }
+
+  /* Hide the radio buttons */
+  .rating input {
+    display: none;
+  }
+
+  /* Style the stars */
+  .rating label {
+    font-size: 40px;
+    color: #ccc;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+
+  /* Change star color on hover */
+  .rating label:hover,
+  .rating label:hover ~ label {
+    color: red;
+  }
+
+  /* Keep stars gold when selected */
+  .rating input:checked ~ label {
+    color: gold;
+  }
